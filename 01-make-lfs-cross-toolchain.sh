@@ -1,6 +1,6 @@
 #!/bin/bash
 
-STEP=6
+#STEP=6
 
 # Check if LFS is set; if not, assign the default value
 if [ -z "$LFS" ]; then
@@ -34,43 +34,6 @@ if [[ ! "$REPLY" =~ ^[Yy]$ ]]; then
     exit 1
 fi
 
-FLAG_DIR="$LFS/$TOOL_DIR/flags"
-
-# Clean up stale flags for scripts that no longer exist
-for flag_file in "$FLAG_DIR"/*; do
-    script_name=$(basename "$flag_file" ".success")
-    if [[ ! -f "$LFS/$TOOL_DIR/$script_name" ]]; then
-        
-        # DEBUGGING
-        echo "Looking for script: $LFS/$TOOL_DIR/$script_name"
-        
-        echo "Removing stale flag file for $script_name"
-        rm -f "$flag_file"
-    fi
-done
-
-# Loop through each script in the directory
-for script in "$LFS/$TOOL_DIR"/*; do
-    if [[ -f "$script" && -x "$script" ]]; then
-        script_name=$(basename "$script")
-        flag_file="$FLAG_DIR/$script_name.success"
-
-        # Skip if successful
-        if [[ -f "$flag_file" ]]; then
-            echo_pass "$script_name already completed successfully, skipping."
-            step_pass
-            continue
-        fi
-
-        echo_warn "Running $script_name..."
-        
-        # Execute the script and check for success
-        if exec_with_check "source $script" "$script_name execution failed."; then
-            # Create the success flag file upon successful execution
-            touch "$flag_file"
-            step_pass
-        fi
-    fi
-done
+build_packages "$TOOL_DIR_1"
 
 echo_warn "\n\n\nAll done!"
