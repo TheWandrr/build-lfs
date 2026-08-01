@@ -37,7 +37,7 @@ If this is your first time with Linux from Scratch, I highly recommend spending 
 
 (OPTIONAL)
 ```bash
-mv build-lfs/sources/ ..
+mv build-lfs/sources ..
 ```
   
 - If any step fails, carefully read the output messages and attempt to resolve the issue. Rerun the script afterward; previously successful steps will be skipped. 
