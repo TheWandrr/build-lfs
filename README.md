@@ -23,7 +23,7 @@ If this is your first time with Linux from Scratch, I highly recommend spending 
     sudo -i
     cd $LFS
     git clone https://github.com/TheWandrr/build-lfs.git
-    LFS/build-lfs/00-start-lfs-systemd.sh
+    $LFS/build-lfs/00-start-lfs-systemd.sh
     ```
 
 3. **Continue After Success**:
