@@ -1,6 +1,6 @@
 source "$LFS/build-lfs/shared-lfs-utils.sh"
 
-ARCHIVE="ncurses-6.5-20250809.tgz"
+ARCHIVE="ncurses-6.5.tar.gz"
 RESULT=1
 
 build_unit_header "$ARCHIVE" 0
