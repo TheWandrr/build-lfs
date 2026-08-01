@@ -86,7 +86,7 @@ pushd $LFS/sources || { echo_fail "Error changing to \$LFS/sources directory" &&
 
 if [ ! -f "$WGET_LIST_FILE_NAME" ]; then
     exec_with_check "rm -f \"$WGET_LIST_FILE_NAME\"" "Error removing existing wget list file"
-    if wget --quiet "$BASE_URL/$WGET_LIST_FILE_NAME"; then
+    if wget --quiet -4 "$BASE_URL/$WGET_LIST_FILE_NAME"; then
         step_pass
     else
         step_fail "Failed to download list of sources"
@@ -97,7 +97,7 @@ fi
 
 if [ ! -f "$MD5_SUMS_FILE_NAME" ]; then
     exec_with_check "rm -f \"$MD5_SUMS_FILE_NAME\"" "Error removing existing MD5 sums file"
-    if wget --quiet "$BASE_URL/$MD5_SUMS_FILE_NAME"; then
+    if wget --quiet -4 "$BASE_URL/$MD5_SUMS_FILE_NAME"; then
         step_pass
     else
         step_fail "Failed to download MD5 sums file"
@@ -140,7 +140,7 @@ while IFS= read -r source_url; do
     # If file doesn't exist, try to download it
     if [ ! -f "$source_file" ]; then
         echo_warn "$source_file not found. Attempting to download $source_url."
-        if ! wget --show-progress --directory-prefix="$LFS/sources" "$source_url"; then
+        if ! wget -4 --show-progress --directory-prefix="$LFS/sources" "$source_url"; then
             echo_fail "Failed while attempting to download $source_file"
             downloads_failed=true
             break
@@ -159,7 +159,7 @@ while IFS= read -r source_url; do
         else
             echo_warn "$source_file exists but failed MD5 checksum verification. Re-downloading."
             exec_with_check "rm -f \"$source_file\"" "Error removing existing file $source_file"
-            if ! wget --show-progress --directory-prefix="$LFS/sources" "$source_url"; then
+            if ! wget -4 --show-progress --directory-prefix="$LFS/sources" "$source_url"; then
                 echo_fail "Failed while attempting to re-download $source_file"
                 downloads_failed=true
                 break
