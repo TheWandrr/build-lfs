@@ -31,6 +31,8 @@ If this is your first time with Linux from Scratch, I highly recommend spending 
 
 ### Important Notes
 
+- At the time of writing, many of the URLs in the list downloaded from LFS failed when tested. A modified sources list has been added with matching MD5sums, and can be copied to the LFS root folder if you don't want to use the list supplied by LFS.
+
 - The initial tasks of the script include fetching `wget-list-systemd` and `md5sums` from the LFS project URLs. Existing files will not be overwritten by default, allowing your modifications to be preserved. This enables customization of your build.
   
 - If any step fails, carefully read the output messages and attempt to resolve the issue. Rerun the script afterward; previously successful steps will be skipped. 
