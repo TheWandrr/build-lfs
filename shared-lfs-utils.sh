@@ -6,7 +6,7 @@ PACKAGE_DIR="build-lfs/build-package"
 
 WGET_LIST_FILE_NAME="wget-list-systemd"
 MD5_SUMS_FILE_NAME="md5sums"
-BASE_URL="https://www.linuxfromscratch.org/lfs/view/stable-systemd"
+BASE_URL="https://www.linuxfromscratch.org/lfs/view/12.4-systemd/"
 
 STEP=1
 
